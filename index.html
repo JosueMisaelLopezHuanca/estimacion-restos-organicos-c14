@@ -1,0 +1,137 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Problemas Científicos y Huellas de Sucre</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="style.css" rel="stylesheet">
+</head>
+<body>
+
+<h1>Problemas Científicos y Huellas de Dinosaurios en Sucre</h1>
+
+<ul class="nav nav-pills justify-content-center mb-4" id="problemsTab" role="tablist">
+  <li class="nav-item" role="presentation">
+    <button class="nav-link active" id="c14-tab" data-bs-toggle="pill" data-bs-target="#c14" type="button">C-14</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="cool-tab" data-bs-toggle="pill" data-bs-target="#cool" type="button">Enfriamiento</button>
+  </li>
+  <li class="nav-item" role="presentation">
+    <button class="nav-link" id="sucre-tab" data-bs-toggle="pill" data-bs-target="#sucre" type="button">Huellas de Sucre</button>
+  </li>
+</ul>
+
+<div class="tab-content" id="problemsTabContent">
+
+  <!-- Problema C-14 -->
+  <div class="tab-pane fade show active" id="c14">
+    <div class="card mx-auto" style="max-width:600px;">
+      <h2>Decaimiento de Carbono-14</h2>
+      <p class="text-center">Modelo: <code>f(t) = f(0) e^{k t}</code></p>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-5">
+          <label class="form-label">T<sub>1/2</sub> (años)</label>
+          <input id="Thalf" type="number" step="any" class="form-control" value="5730">
+          <input id="dThalf" type="number" step="any" class="form-control mt-1" placeholder="±0">
+        </div>
+        <div class="col-md-5">
+          <label class="form-label">Fracción r</label>
+          <input id="r" type="number" step="any" class="form-control" value="0.7745">
+          <input id="dr" type="number" step="any" class="form-control mt-1" placeholder="±0.002">
+        </div>
+        <div class="col-6 mt-3">
+          <button class="btn btn-success w-100" onclick="solveC14()">Calcular</button>
+        </div>
+      </div>
+      <div id="c14out" class="result"></div>
+    </div>
+  </div>
+
+  <!-- Problema Enfriamiento -->
+  <div class="tab-pane fade" id="cool">
+    <div class="card mx-auto" style="max-width:700px;">
+      <h2>Ley de Enfriamiento de Newton</h2>
+      <div class="row g-3 justify-content-center">
+        <div class="col-md-3">
+          <label class="form-label">T<sub>s</sub> (°F)</label>
+          <input id="Ts" type="number" class="form-control" value="69">
+          <input id="dTs" type="number" class="form-control mt-1" placeholder="±0.5">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">T<sub>d</sub> (°F)</label>
+          <input id="Td" type="number" class="form-control" value="98.6">
+          <input id="dTd" type="number" class="form-control mt-1" placeholder="±0.2">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">T<sub>1</sub> (°F)</label>
+          <input id="T1" type="number" class="form-control" value="79.5">
+          <input id="dT1" type="number" class="form-control mt-1" placeholder="±0.1">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">T<sub>2</sub> (°F)</label>
+          <input id="T2" type="number" class="form-control" value="78.0">
+          <input id="dT2" type="number" class="form-control mt-1" placeholder="±0.1">
+        </div>
+        <div class="col-6 mt-3">
+          <button class="btn btn-success w-100" onclick="solveCooling()">Calcular</button>
+        </div>
+      </div>
+      <div id="coolout" class="result"></div>
+    </div>
+  </div>
+
+  <!-- Problema Huellas de Sucre -->
+  <div class="tab-pane fade" id="sucre">
+    <div class="card mx-auto" style="max-width:700px;">
+      <h2>Huellas de Dinosaurios en Cal Orcko</h2>
+      <p class="text-center">Yacimiento Paleontológico Cal Orcko, Sucre, Bolivia (~68 millones de años).</p>
+      <ul>
+        <li><strong>Saurópodos:</strong> cuello largo, titanosaurios.</li>
+        <li><strong>Terópodos:</strong> carnívoros bípedos, como abelisaurios.</li>
+        <li><strong>Ornitópodos:</strong> herbívoros con características aviares, como iguanodontes.</li>
+        <li><strong>Anquilosaurios:</strong> herbívoros acorazados.</li>
+        <li><strong>Otros animales:</strong> tortugas, cocodrilos y peces.</li>
+      </ul>
+      <div class="row g-3 justify-content-center mt-3">
+        <div class="col-md-3">
+          <label class="form-label">S<sub>0</sub> (huellas originales)</label>
+          <input id="S0" type="number" class="form-control" value="100">
+          <input id="dS0" type="number" class="form-control mt-1" placeholder="±2">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">S (huellas actuales)</label>
+          <input id="S" type="number" class="form-control" value="40">
+          <input id="dS" type="number" class="form-control mt-1" placeholder="±1">
+        </div>
+        <div class="col-md-3">
+          <label class="form-label">λ (1/año)</label>
+          <input id="lambda" type="number" class="form-control" value="1e-7">
+          <input id="dlambda" type="number" class="form-control mt-1" placeholder="±1e-8">
+        </div>
+        <div class="col-6 mt-3">
+          <button class="btn btn-success w-100" onclick="solveSucre()">Calcular</button>
+        </div>
+      </div>
+      <div id="sucreout" class="result mt-4 text-center fw-bold"></div>
+      <div class="alert alert-info mt-4">
+        <strong>Explicación del modelo:</strong><br>
+        Suponemos que las huellas fósiles se pierden con el tiempo siguiendo una ley exponencial:<br>
+        <code>S(t) = S₀ · e<sup>−λt</sup></code>
+        <ul>
+          <li>S₀ = Número original estimado de huellas</li>
+          <li>S = Número de huellas conservadas actualmente</li>
+          <li>λ = Tasa de pérdida anual de huellas (1/año)</li>
+          <li>t = Tiempo transcurrido desde su formación (años)</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
